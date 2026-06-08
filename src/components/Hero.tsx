@@ -52,10 +52,14 @@ export default function Hero() {
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
-              <button className="btn btn-primary px-8 py-3 gap-2">
-                <Download size={18} />
+              <a
+               href="/Resume.pdf"
+               download
+              className="btn btn-primary px-8 py-3 gap-2 inline-flex items-center"
+              >
+               <Download size={18} />
                 Download Resume
-              </button>
+              </a>
               <button className="btn btn-outline px-8 py-3 gap-2">
                 Contact Me
                 <ArrowRight size={18} />
