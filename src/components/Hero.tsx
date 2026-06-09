@@ -1,95 +1,155 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Download } from 'lucide-react';
+import {
+  ArrowRight,
+  Download,
+} from 'lucide-react';
+
+import {
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaJava,
+  FaReact,
+} from 'react-icons/fa';
 
 export default function Hero() {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 },
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
     },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8 },
+    },
   };
 
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 pt-20"
+      className="min-h-screen flex items-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 pt-20"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+      <div className="max-w-7xl mx-auto px-6 w-full">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="grid lg:grid-cols-2 gap-12 items-center"
+          className="grid lg:grid-cols-2 gap-16 items-center"
         >
-          {/* Left content */}
+          {/* Left Side */}
           <div>
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6">
-              <span className="w-2 h-2 bg-primary-500 rounded-full animate-pulse" />
-              <span className="text-sm font-semibold text-primary-600 dark:text-primary-400">Welcome to my portfolio</span>
+            <motion.div
+              variants={itemVariants}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-800 shadow-md mb-6"
+            >
+              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+              <span className="text-sm font-semibold">
+                Welcome to my Portfolio
+              </span>
             </motion.div>
 
-            <motion.h1 variants={itemVariants} className="text-5xl md:text-6xl font-black mb-6">
-              <span className="block">Hi, I'm</span>
-              <span className="gradient-text">Aarol Stanley Lobo</span>
+            <motion.h1
+              variants={itemVariants}
+              className="text-5xl md:text-6xl font-black leading-tight mb-6"
+            >
+              Hi, I'm
+              <br />
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Aarol Stanley Lobo
+              </span>
             </motion.h1>
 
-            <motion.p variants={itemVariants} className="text-xl text-slate-700 dark:text-slate-300 mb-3 font-semibold">
+            <motion.p
+              variants={itemVariants}
+              className="text-xl font-semibold text-slate-700 dark:text-slate-300 mb-4"
+            >
               Bachelor of Computer Applications (BCA) Student
             </motion.p>
 
-            <motion.p variants={itemVariants} className="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-              Passionate about programming, problem-solving, and building innovative digital solutions. Based in Karnataka, India.
+            <motion.p
+              variants={itemVariants}
+              className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8"
+            >
+              Passionate about Full Stack Development, Software Engineering,
+              Problem Solving, and creating modern digital experiences.
             </motion.p>
 
-            <motion.p variants={itemVariants} className="text-base text-slate-600 dark:text-slate-400 mb-8 leading-relaxed italic">
-              "Passionate about programming, problem-solving, and building innovative digital solutions."
-            </motion.p>
-
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+            {/* Buttons */}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap gap-4 mb-8"
+            >
               <a
-               href="/Resume.pdf"
-               download
-              className="btn btn-primary px-8 py-3 gap-2 inline-flex items-center"
+                href="/Resume.pdf"
+                download
+                className="btn btn-primary px-8 py-3 inline-flex items-center gap-2"
               >
-               <Download size={18} />
+                <Download size={18} />
                 Download Resume
               </a>
-              <button className="btn btn-outline px-8 py-3 gap-2">
+
+              <a
+                href="#contact"
+                className="btn btn-outline px-8 py-3 inline-flex items-center gap-2"
+              >
                 Contact Me
                 <ArrowRight size={18} />
-              </button>
+              </a>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="mt-12 flex gap-6">
-              {[
-                { label: 'University', value: 'Nitte University' },
-                { label: 'Location', value: 'Karnataka, India' },
-              ].map((item) => (
-                <div key={item.label}>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">{item.label}</p>
-                  <p className="font-semibold text-slate-900 dark:text-white">{item.value}</p>
-                </div>
-              ))}
+            {/* Tech Stack */}
+            <motion.div variants={itemVariants}>
+              <p className="font-semibold mb-4 text-slate-700 dark:text-slate-300">
+                Tech Stack
+              </p>
+
+              <div className="flex gap-5 text-4xl">
+                <FaHtml5 />
+                <FaCss3Alt />
+                <FaJs />
+                <FaReact />
+                <FaJava />
+              </div>
+            </motion.div>
+
+            {/* Info */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-10 flex gap-10"
+            >
+              <div>
+                <p className="text-sm text-slate-500">University</p>
+                <p className="font-semibold">Nitte University</p>
+              </div>
+
+              <div>
+                <p className="text-sm text-slate-500">Location</p>
+                <p className="font-semibold">Karnataka, India</p>
+              </div>
             </motion.div>
           </div>
 
-          {/* Right image */}
+          {/* Right Side Image */}
           <motion.div
             variants={itemVariants}
-            className="hidden lg:flex justify-center items-center"
+            className="flex justify-center"
           >
-            <div className="relative w-80 h-80">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-secondary-400 rounded-3xl opacity-20 blur-3xl" />
+            <div className="relative">
+              <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-3xl"></div>
+
               <img
-                src="https://images.pexels.com/photos/3862631/pexels-photo-3862631.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="Student"
-                className="relative w-full h-full rounded-3xl object-cover shadow-2xl"
+                src="/peakpx.jpg"
+                alt="Aarol Stanley Lobo"
+                className="relative w-80 h-80 object-cover rounded-full border-4 border-white shadow-2xl"
               />
             </div>
           </motion.div>
