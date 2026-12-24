@@ -1,62 +1,51 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-
-const educationData = [
-  {
-    institution: 'Nitte University',
-    degree: 'Bachelor of Computer Applications (BCA)',
-    status: 'Currently pursuing – 2nd Year',
-    icon: '🎓',
-  },
-  {
-    institution: 'Christ King PU College',
-    degree: 'Completed PU Education',
-    status: 'Year: 2022 – 2024',
-    icon: '📚',
-  },
-  {
-    institution: 'Karnataka Secondary Education Examination Board',
-    degree: 'Secondary School Certificate',
-    status: 'Score: 87.3%',
-    icon: '✓',
-  },
-];
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { education } from '../data/content';
+import { Heading } from './Bits';
 
 export default function Education() {
-  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
+  const list = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ['start 0.75', 'end 0.6'] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+  const drop = useTransform(scaleY, [0, 0.25], [-34, 0]);
 
   return (
-    <section id="education" className="py-20 bg-white dark:bg-slate-900">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <p className="section-subheading mb-3">My academic journey</p>
-          <h2 className="section-heading">Education</h2>
-        </motion.div>
-
-        <div className="space-y-6">
-          {educationData.map((edu, idx) => (
-            <motion.div
-              key={edu.institution}
-              initial={{ opacity: 0, x: -50 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              className="glass-card rounded-2xl p-6 md:p-8 card-hover flex gap-6"
-            >
-              <div className="w-14 h-14 min-w-max rounded-full bg-gradient-to-br from-primary-100 to-secondary-100 dark:from-primary-900/30 dark:to-secondary-900/30 flex items-center justify-center text-2xl">
-                {edu.icon}
-              </div>
-              <div className="flex-1">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{edu.degree}</h3>
-                <p className="text-primary-600 dark:text-primary-400 font-semibold mb-2">{edu.institution}</p>
-                <p className="text-slate-600 dark:text-slate-400 text-sm">{edu.status}</p>
-              </div>
-            </motion.div>
-          ))}
+    <section id="education" className="education band">
+      <div className="wrap">
+        <Heading>Education</Heading>
+        <div className="years" ref={list}>
+          <motion.div className="sword" style={{ y: drop }} aria-hidden="true">
+            <svg viewBox="0 0 160 200">
+              <circle cx="80" cy="18" r="15" fill="#b08f5e" />
+              <circle cx="80" cy="18" r="6" fill="#c4200d" />
+              <path d="M70 32h20l3 104H67z" fill="#3b2f2a" />
+              <path d="M69 48l22 8M69 64l22 8M68 80l23 8M68 96l24 8M67 112l25 8" stroke="#b08f5e" strokeWidth="4" />
+              <path d="M4 134c26 14 40 4 76 4s50 10 76-4c-4 26-24 38-46 38l-12 28H62l-12-28C28 172 8 160 4 134z" fill="#59626a" />
+              <path d="M80 138c26 0 50 10 76-4c-4 26-24 38-46 38l-12 28H80z" fill="#3d444a" />
+              <path d="M12 142c26 10 40 2 68 2s42 8 68-2" fill="none" stroke="#d3b483" strokeWidth="4" />
+            </svg>
+            <div className="steel-blade">
+              <motion.i style={{ scaleY }} />
+            </div>
+          </motion.div>
+          <ol>
+            {education.map((e) => (
+              <motion.li
+                key={e.place}
+                initial={{ x: 80, skewX: -6 }}
+                whileInView={{ x: 0, skewX: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ type: 'spring', stiffness: 90, damping: 15 }}
+              >
+                <p className="when">{e.when}</p>
+                <div>
+                  <h3>{e.title}</h3>
+                  <p>{e.place}</p>
+                  {e.note && <p className="note">{e.note}</p>}
+                </div>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

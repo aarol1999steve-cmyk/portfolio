@@ -1,159 +1,111 @@
-import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  Download,
-} from 'lucide-react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { useEffect, type CSSProperties } from 'react';
+import knight from '../assets/knight.webp';
+import { person } from '../data/content';
+import { calm, startWind } from '../lib/motion';
+import { outside } from '../lib/outside';
+import { Magnet } from './Bits';
+import Cape from './Cape';
+import Embers from './Embers';
+import Hem from './Hem';
 
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaJava,
-  FaReact,
-} from 'react-icons/fa';
+const awake = () => window.scrollY < window.innerHeight * 1.05;
+const soft = { stiffness: 60, damping: 18 };
 
 export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const x = useSpring(px, soft);
+  const y = useSpring(py, soft);
+  const knightX = useTransform(x, (v) => v * -14);
+  const knightY = useTransform(y, (v) => v * -7);
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8 },
-    },
-  };
+  const { scrollY } = useScroll();
+  const away = useTransform(scrollY, [0, 900], [0, 1]);
+  const scale = useTransform(away, [0, 1], [1, 1.14]);
 
+  useEffect(() => {
+    startWind();
+    if (calm()) return;
+    const move = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      px.set((e.clientX / window.innerWidth) * 2 - 1);
+      py.set((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, [px, py]);
+
+  let letter = 0;
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-950 dark:to-slate-900 pt-20"
-    >
-      <div className="max-w-7xl mx-auto px-6 w-full">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid lg:grid-cols-2 gap-16 items-center"
-        >
-          {/* Left Side */}
-          <div>
+    <section className="hero" aria-label="Introduction">
+      <div className="stage">
+        <motion.div className="scene behind" style={{ scale }}>
+          <Cape alive={awake} />
+        </motion.div>
+
+        <motion.div className="scene front" style={{ scale }}>
+          <motion.div className="layer" style={{ x: knightX, y: knightY }}>
             <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-800 shadow-md mb-6"
+              className="layer"
+              initial={{ y: '7%', scale: 1.05 }}
+              animate={{ y: 0, scale: 1 }}
+              transition={{ delay: 0.55, duration: 1.3, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              <span className="text-sm font-semibold">
-                Welcome to my Portfolio
+              <img className="layer" src={knight} alt="Painting of a knight in black armour with a red cape and two great swords" />
+              <i className="eye left" />
+              <i className="eye right" />
+              <span className="blade" style={{ '--shape': `url(${knight})` } as CSSProperties}>
+                <i />
               </span>
             </motion.div>
-
-            <motion.h1
-              variants={itemVariants}
-              className="text-5xl md:text-6xl font-black leading-tight mb-6"
-            >
-              Hi, I'm
-              <br />
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Aarol Stanley Lobo
-              </span>
-            </motion.h1>
-
-            <motion.p
-              variants={itemVariants}
-              className="text-xl font-semibold text-slate-700 dark:text-slate-300 mb-4"
-            >
-              Bachelor of Computer Applications (BCA) Student
-            </motion.p>
-
-            <motion.p
-              variants={itemVariants}
-              className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8"
-            >
-              Passionate about Full Stack Development, Software Engineering,
-              Problem Solving, and creating modern digital experiences.
-            </motion.p>
-
-            {/* Buttons */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap gap-4 mb-8"
-            >
-              <a
-                href="/Resume.pdf"
-                download
-                className="btn btn-primary px-8 py-3 inline-flex items-center gap-2"
-              >
-                <Download size={18} />
-                Download Resume
-              </a>
-
-              <a
-                href="#contact"
-                className="btn btn-outline px-8 py-3 inline-flex items-center gap-2"
-              >
-                Contact Me
-                <ArrowRight size={18} />
-              </a>
-            </motion.div>
-
-            {/* Tech Stack */}
-            <motion.div variants={itemVariants}>
-              <p className="font-semibold mb-4 text-slate-700 dark:text-slate-300">
-                Tech Stack
-              </p>
-
-              <div className="flex gap-5 text-4xl">
-                <FaHtml5 />
-                <FaCss3Alt />
-                <FaJs />
-                <FaReact />
-                <FaJava />
-              </div>
-            </motion.div>
-
-            {/* Info */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-10 flex gap-10"
-            >
-              <div>
-                <p className="text-sm text-slate-500">University</p>
-                <p className="font-semibold">Nitte University</p>
-              </div>
-
-              <div>
-                <p className="text-sm text-slate-500">Location</p>
-                <p className="font-semibold">Karnataka, India</p>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right Side Image */}
-          <motion.div
-            variants={itemVariants}
-            className="flex justify-center"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-3xl"></div>
-
-              <img
-                src="/peakpx.jpg"
-                alt="Aarol Stanley Lobo"
-                className="relative w-80 h-80 object-cover rounded-full border-4 border-white shadow-2xl"
-              />
-            </div>
           </motion.div>
         </motion.div>
+        <Embers alive={awake} />
+      </div>
+
+      <div className="hello">
+        <Hem front="var(--ink)" back="var(--crimson)" />
+        <motion.h1 aria-label={person.name.join(' ')}>
+          {person.name.map((word) => (
+            <span key={word} className="name-word" aria-hidden="true">
+              {[...word].map((c, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ y: '110%', rotate: 14 }}
+                  animate={{ y: 0, rotate: 0 }}
+                  transition={{ delay: 0.8 + letter++ * 0.035, type: 'spring', stiffness: 150, damping: 15 }}
+                >
+                  {c}
+                </motion.span>
+              ))}
+            </span>
+          ))}
+        </motion.h1>
+      <motion.div
+        className="hello-row"
+        initial="off"
+        animate="on"
+        transition={{ delayChildren: 1.05, staggerChildren: 0.1 }}
+      >
+        {[
+          <p key="role" className="role">{person.role}</p>,
+          <p key="intro">{person.intro}</p>,
+          <div key="go" className="actions">
+            <Magnet className="solid" href="#projects">
+              See projects <ArrowDown size={18} aria-hidden="true" />
+            </Magnet>
+            <Magnet className="line" href={person.resume} {...outside}>
+              Résumé <ArrowUpRight size={18} aria-hidden="true" />
+            </Magnet>
+          </div>,
+        ].map((el) => (
+          <motion.div key={el.key} variants={{ off: { y: 26, opacity: 0 }, on: { y: 0, opacity: 1, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}>
+            {el}
+          </motion.div>
+        ))}
+      </motion.div>
       </div>
     </section>
   );
